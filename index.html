@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>HUET — Trạm điều khiển robot</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z M3 8v9l9 5 9-5V8 M12 13v9 M7.5 5.5l9 5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M8 5h8l2 3h3v12H3V8h3l2-3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6 M4 21h16"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v14m-6-6 6 6 6-6 M4 21h16"/></symbol>
+</defs></svg>
+<aside class="sidebar">
+<a class="brand" href="#dashboard" aria-label="Đại học Huế — Khoa Kỹ thuật và Công nghệ"><img id="brandSchoolLogo" class="brand-logo" src="iconHue.jpg" alt="Logo Khoa Kỹ thuật và Công nghệ — Đại học Huế"/><span class="brand-title">ĐẠI HỌC HUẾ<small>KHOA KỸ THUẬT<br/>VÀ CÔNG NGHỆ</small></span></a>
+<div class="sidebar-label">KHÔNG GIAN VẬN HÀNH</div>
+<a class="nav-item active" href="#dashboard" aria-label="Tổng quan"><svg class="icon"><use href="#i-grid"/></svg>Tổng quan<span class="nav-dot"></span></a>
+<a class="nav-item" href="#controlCard" aria-label="Điều khiển robot"><svg class="icon"><use href="#i-arrow"/></svg>Điều khiển robot</a>
+<a class="nav-item" href="#inventory" aria-label="Thống kê kho"><svg class="icon"><use href="#i-box"/></svg>Thống kê kho</a>
+<div class="sidebar-bottom"><div class="device-mark">HUET</div><div>Robot phân loại<small>ESP32 · Raspberry Pi</small></div></div>
+</aside>
+<div class="workspace" id="dashboard">
+<header class="topbar"><div class="breadcrumb">Không gian vận hành <span>/</span> <strong>Tổng quan</strong></div><div class="connection" id="connectionBadge"><span class="status-dot"></span><span id="connectionText">Đang kết nối</span></div></header>
+<main>
+<div class="page-heading"><div><div class="eyebrow">HUET / TRẠM ĐIỀU KHIỂN ROBOT</div><h1>Mọi hành trình, trong tầm tay<span></span></h1><p>Giám sát phân loại hàng hóa và điều khiển robot tại một nơi.</p></div><div class="version-tag">TRẠM ĐIỀU KHIỂN <strong>01</strong></div></div>
+<section class="inventory-grid" id="inventory" aria-label="Thống kê kho">
+<article class="inventory-card line-a"><div class="inventory-top"><span class="warehouse-icon"><svg class="icon"><use href="#i-box"/></svg></span><span>Kho A</span><span class="line-tag">LINE A</span></div><div class="quantity"><strong id="countA">—</strong><span>sản phẩm</span></div><div class="capacity-row"><span id="capacityA">Sức chứa: --</span><span id="percentA">—</span></div><div class="capacity-track"><div id="fillA"></div></div></article>
+<article class="inventory-card line-b"><div class="inventory-top"><span class="warehouse-icon"><svg class="icon"><use href="#i-box"/></svg></span><span>Kho B</span><span class="line-tag">LINE B</span></div><div class="quantity"><strong id="countB">—</strong><span>sản phẩm</span></div><div class="capacity-row"><span id="capacityB">Sức chứa: --</span><span id="percentB">—</span></div><div class="capacity-track"><div id="fillB"></div></div></article>
+<article class="inventory-card line-c"><div class="inventory-top"><span class="warehouse-icon"><svg class="icon"><use href="#i-box"/></svg></span><span>Kho C</span><span class="line-tag">LINE C</span></div><div class="quantity"><strong id="countC">—</strong><span>sản phẩm</span></div><div class="capacity-row"><span id="capacityC">Sức chứa: --</span><span id="percentC">—</span></div><div class="capacity-track"><div id="fillC"></div></div></article>
+</section>
+<div class="inventory-summary"><span><span class="tiny-dot"></span>Chỉ cập nhật sau khi hoàn thành chuyến</span><span>Tổng tồn kho <strong id="countTotal">—</strong> sản phẩm</span></div>
+<div class="operation-grid">
+<section class="card control-card" id="controlCard">
+<div class="card-heading"><div><div class="eyebrow">VẬN HÀNH</div><h2>Điều khiển robot</h2></div><span class="badge" id="modeBadge">MANUAL</span></div>
+<div class="mode-switch" role="group" aria-label="Chế độ vận hành"><button id="manualBtn" type="button" aria-pressed="true">Điều khiển tay <span>MANUAL</span></button><button id="autoBtn" type="button" aria-pressed="false">Tự động <span>AUTO</span></button></div>
+<div id="manualSection"><div class="section-heading"><h3>Chọn line di chuyển</h3><span>01 — 03</span></div>
+<div class="line-picker" role="group" aria-label="Chọn line">
+<button class="line-option line-a selected" data-line="A" type="button" aria-pressed="true"><span class="line-letter">A</span><strong>Line A</strong><small>Đến kho A</small><span class="selection-mark">✓</span></button>
+<button class="line-option line-b" data-line="B" type="button" aria-pressed="false"><span class="line-letter">B</span><strong>Line B</strong><small>Đến kho B</small><span class="selection-mark">✓</span></button>
+<button class="line-option line-c" data-line="C" type="button" aria-pressed="false"><span class="line-letter">C</span><strong>Line C</strong><small>Đến kho C</small><span class="selection-mark">✓</span></button></div>
+<p class="selection-hint" id="selectionHint">Đã chọn line A. Nhấn bắt đầu để gửi robot đến kho.</p><button class="start-button" id="startLineBtn" type="button" disabled><span>Bắt đầu chuyến · Line A</span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+<div class="auto-description" id="autoDescription" hidden><span class="auto-symbol">⌁</span><h3>Camera đang phụ trách phân loại</h3><p>Robot nhận line A, B hoặc C từ mã QR. Theo dõi chuyến và trạng thái tại màn hình bên cạnh.</p></div>
+<div class="servo-section"><div class="section-heading"><h3>Cơ cấu nâng hạ</h3><span>SERVO</span></div><div class="servo-buttons"><button data-pos="up" type="button" disabled><svg class="icon"><use href="#i-up"/></svg>Nâng servo</button><button data-pos="down" type="button" disabled><svg class="icon"><use href="#i-down"/></svg>Hạ servo</button></div></div>
+<div class="servo-section"><div class="section-heading"><h3>Hiệu chuẩn cảm biến dò line</h3><span>CALIB</span></div><div class="servo-buttons"><button id="calibrateBtn" data-pos="calibrate" type="button" disabled>Calib cảm biến</button></div><p class="selection-hint" id="calibrationHint" role="status" aria-live="polite">Chọn MANUAL khi xe đứng yên. Sau khi bấm, đưa cả 6 mắt cảm biến qua nền trắng và vạch đen trong 8 giây.</p></div>
+<button class="stop-button" data-pos="stop" type="button" disabled><span class="stop-square"></span>Dừng xe</button><button class="cancel-order-button" id="cancelOrderBtn" type="button" disabled>Hủy chuyến hiện tại</button><p class="cancel-order-note"></p><div class="command-response" id="manualResp" role="status" aria-live="polite">Đang kết nối với trạm điều khiển…</div>
+</section>
+<div class="monitor-column">
+<section class="card monitor-card" id="rightCol"><div class="card-heading"><div><div class="eyebrow">THEO DÕI TRỰC TIẾP</div><h2>Không gian giám sát</h2></div><span class="badge idle" id="scanBadge">Đã dừng</span></div>
+<div class="monitor-viewport"><div id="autoPanel" hidden><img id="frame" alt="Khung hình camera Raspberry Pi"/><div class="camera-overlay"><span class="live-dot"></span>CAMERA / QR SCAN</div></div>
+<div class="route-preview" id="routePreview"><div class="route-caption">SƠ ĐỒ TUYẾN <span>TRẠM → KHO → TRẠM</span></div><svg class="route-map" viewBox="0 0 600 255" role="img" aria-label="Minh họa các tuyến từ trạm đến kho A, B, C"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#29403b"/></pattern></defs><rect width="600" height="255" fill="url(#dots)"/><path class="route-base" d="M300 205V112H100V60 M300 112V60 M300 112H500V60"/><path id="activeRoute" class="route-active" d="M300 205V112H100V60"/><circle cx="300" cy="112" r="6" fill="#8caaa2"/>
+<g class="map-node" id="mapA"><rect x="68" y="23" width="64" height="44" rx="12"/><text x="100" y="51">A</text></g><g class="map-node" id="mapB"><rect x="268" y="23" width="64" height="44" rx="12"/><text x="300" y="51">B</text></g><g class="map-node" id="mapC"><rect x="468" y="23" width="64" height="44" rx="12"/><text x="500" y="51">C</text></g>
+<g class="station-node"><rect x="263" y="181" width="74" height="46" rx="13"/><rect x="278" y="192" width="44" height="24" rx="7"/><circle cx="291" cy="204" r="3"/><circle cx="309" cy="204" r="3"/></g><text class="map-label" x="300" y="248">TRẠM ROBOT</text></svg><div class="route-legend"><span class="tiny-dot"></span><span id="routeLegend">Tuyến đã chọn · Line A</span></div></div>
+<div class="camera-empty" id="cameraEmpty" hidden><svg class="icon"><use href="#i-camera"/></svg><strong>Đang chờ hình ảnh camera</strong><span>Khung hình sẽ hiển thị khi Raspberry Pi sẵn sàng.</span></div>
+</div><div class="monitor-bottom"><div><span class="micro-label">MÃ QR GẦN NHẤT</span><strong id="qrValue">—</strong></div><div><span class="micro-label">THỜI GIAN CHỜ</span><span class="cooldown" id="cooldownBadge">0s</span></div><div><span class="micro-label">CHUYẾN HIỆN TẠI</span><strong class="trip-value" id="tripValue">Chưa có chuyến</strong></div></div><p id="hintText" class="monitor-hint">Chế độ manual · Chọn line để bắt đầu một chuyến.</p>
+</section>
+<section class="card activity-card"><div class="activity-heading"><h3>Hoạt động gần đây</h3><span>TRONG PHIÊN NÀY</span></div><ol id="activityList"><li class="activity-empty">Các thao tác và chuyến mới sẽ xuất hiện ở đây.</li></ol></section>
+</div></div>
+<div class="system-status"><span class="status-dot"></span><p id="systemStatus" role="status">Đang kiểm tra Raspberry Pi…</p><span class="system-label">SYSTEM STATUS</span></div>
+<footer><div class="school-identity"><div class="school-logo-wrap"><img id="schoolLogo" alt="Logo Đại học Huế" hidden/><span id="logoFallback">H<span>UET</span></span></div><div><strong>ĐẠI HỌC HUẾ · KHOA KỸ THUẬT VÀ CÔNG NGHỆ</strong><span>Thiết kế và chế tạo robot tự hành phân loại hàng hóa tự động</span></div><button id="changeLogoBtn" type="button">Đổi logo</button><input id="logoInput" type="file" accept="image/*" hidden/></div><details><summary>Thông tin đề tài <span>↗</span></summary><p>Kỹ Thuật Điện K3 · Ngô Hoàng Anh Tuấn · Phạm Thế Hiệp · Huỳnh Kim Bảo Nguyên<br/>GVHD: ThS. Huỳnh Thị Thùy Linh</p></details></footer>
+</main></div><script src="renderer.js"></script></body></html>
